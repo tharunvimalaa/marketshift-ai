@@ -1,0 +1,19 @@
+# Allowlist: nothing reaches a build unless it is named here. Check with `make docker-check`.
+*
+!CMakeLists.txt
+!CMakePresets.json
+!LICENSE
+!pyproject.toml
+!uv.lock
+!configs
+!cpp
+!frontend
+!scripts
+!src
+**/.env*
+**/node_modules
+**/dist
+**/__pycache__
+**/test-results
+**/.DS_Store
+frontend/.shots

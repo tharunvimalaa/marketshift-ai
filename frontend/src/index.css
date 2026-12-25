@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+
+@theme {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --color-page: #0a1018;
+  --color-panel: #0f1722;
+  --color-raised: #172334;
+  --color-line: #223042;
+  --color-edge: #61748a;
+  --color-ink: #dfe7ee;
+  --color-soft: #a9b8c6;
+  --color-mute: #8a9cae;
+  --color-cyan: #45c4d4;
+  --color-gold: #e0b45a;
+  --color-good: #4cbf7a;
+  --color-bad: #f07a76;
+  --text-2xs: 0.6875rem;
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body { @apply bg-page text-ink font-sans text-[13px] leading-snug; font-variant-numeric: tabular-nums; }
+  button, select, input { font: inherit; color: inherit; }
+  button:not(:disabled), select:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 1px; border-radius: 3px; }
+  ::selection { background: #1d5f6a; }
+  * { scrollbar-width: thin; scrollbar-color: #33465b transparent; }
+}
+
+@layer components {
+  .field { @apply h-7 rounded border border-edge/60 bg-raised px-2 text-[13px] disabled:text-mute; max-width: 100%; }
+  .btn { @apply inline-flex h-7 shrink-0 items-center justify-center gap-1.5 rounded border border-edge/60 bg-raised px-2.5 whitespace-nowrap transition-colors enabled:hover:border-cyan disabled:opacity-50; }
+  .btn-icon { @apply inline-flex size-7 shrink-0 items-center justify-center rounded text-soft transition-colors enabled:hover:bg-raised enabled:hover:text-ink disabled:opacity-40; }
+  .tbl { @apply w-full border-collapse text-[12.5px]; }
+  .tbl th { @apply sticky top-0 z-10 bg-panel px-2 py-1.5 text-left font-medium text-mute whitespace-nowrap border-b border-line; }
+  .tbl td { @apply px-2 py-1 border-b border-line/50 whitespace-nowrap; }
+  .tbl tbody tr:hover { @apply bg-raised/60; }
+  .tbl .num { @apply text-right; }
+}
+
+/* Forecasts and synthetic data carry a pattern as well as a colour. */
+.hatch { background-image: repeating-linear-gradient(135deg, rgb(224 180 90 / 0.16) 0 6px, transparent 6px 12px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

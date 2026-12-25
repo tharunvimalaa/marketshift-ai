@@ -1,0 +1,17 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {"name": "release", "generator": "Ninja", "binaryDir": "${sourceDir}/build/release",
+     "cacheVariables": {"CMAKE_BUILD_TYPE": "Release", "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG", "Python_ROOT_DIR": "${sourceDir}/.venv", "Python_FIND_VIRTUALENV": "ONLY"},
+     "environment": {"VIRTUAL_ENV": "${sourceDir}/.venv"}},
+    {"name": "asan", "generator": "Ninja", "binaryDir": "${sourceDir}/build/asan",
+     "cacheVariables": {"CMAKE_BUILD_TYPE": "RelWithDebInfo", "MARKETSHIFT_ASAN": "ON", "MARKETSHIFT_PYTHON": "OFF"}},
+    {"name": "tsan", "generator": "Ninja", "binaryDir": "${sourceDir}/build/tsan",
+     "cacheVariables": {"CMAKE_BUILD_TYPE": "RelWithDebInfo", "MARKETSHIFT_TSAN": "ON", "MARKETSHIFT_PYTHON": "OFF"}}
+  ],
+  "buildPresets": [
+    {"name": "release", "configurePreset": "release"},
+    {"name": "asan", "configurePreset": "asan"},
+    {"name": "tsan", "configurePreset": "tsan"}
+  ]
+}

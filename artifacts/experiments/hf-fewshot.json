@@ -1,0 +1,242 @@
+{
+ "id": "hf-fewshot",
+ "kind": "transfer",
+ "synthetic": false,
+ "created": "2026-12-24T19:51:28.231195+00:00",
+ "code": "a387705",
+ "config_hash": "5e191632e9f9",
+ "config": {
+  "profile": "local",
+  "hours": [
+   1,
+   2,
+   6
+  ],
+  "seeds": 3
+ },
+ "data_manifest_hash": "7e964c270369",
+ "hardware": "arm64 Darwin 24.6.0",
+ "versions": {
+  "torch": "2.16.0",
+  "lightgbm": "4.7.0",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.5.5",
+  "polars": "2.2.0",
+  "onnxruntime": "1.32.0"
+ },
+ "dataset": "hf",
+ "source": "tcn-s0",
+ "n_test": 12221,
+ "rows": [
+  {
+   "variant": "zero-shot",
+   "hours": 0,
+   "pinball": 0.12606548358371983,
+   "mae": 0.4683907624100551,
+   "coverage": 0.890161743447072,
+   "sd": 0.0
+  },
+  {
+   "variant": "fine-tuned from BTC/ETH",
+   "hours": 1,
+   "pinball": 0.13444848774110862,
+   "mae": 0.4990801013407899,
+   "coverage": 0.9392439243924393,
+   "sd": 0.0007027860261465168
+  },
+  {
+   "variant": "trained from scratch",
+   "hours": 1,
+   "pinball": 0.2507283979801564,
+   "mae": 0.8596387019400442,
+   "coverage": 0.8368927801871097,
+   "sd": 0.0555040503731659
+  },
+  {
+   "variant": "fine-tuned from BTC/ETH",
+   "hours": 2,
+   "pinball": 0.1334316962378721,
+   "mae": 0.49225423350781905,
+   "coverage": 0.9220467501295584,
+   "sd": 0.00110114841811228
+  },
+  {
+   "variant": "trained from scratch",
+   "hours": 2,
+   "pinball": 0.22336418865388577,
+   "mae": 0.7917230029924397,
+   "coverage": 0.8657547572939112,
+   "sd": 0.03288408140891193
+  },
+  {
+   "variant": "fine-tuned from BTC/ETH",
+   "hours": 6,
+   "pinball": 0.12522805804921192,
+   "mae": 0.4631647997619674,
+   "coverage": 0.9292474702015657,
+   "sd": 0.0004740269483191114
+  },
+  {
+   "variant": "trained from scratch",
+   "hours": 6,
+   "pinball": 0.1518607278087227,
+   "mae": 0.5468703143643247,
+   "coverage": 0.9178463300875542,
+   "sd": 0.0013585370558321333
+  }
+ ],
+ "runs": [
+  {
+   "variant": "zero-shot",
+   "hours": 0,
+   "seed": 0,
+   "pinball": 0.12606548358371983,
+   "mae": 0.4683907624100551,
+   "coverage": 0.890161743447072
+  },
+  {
+   "variant": "fine-tuned from BTC/ETH",
+   "hours": 1,
+   "seed": 0,
+   "pinball": 0.1334699080754409,
+   "mae": 0.4950929653802003,
+   "coverage": 0.939203011210212
+  },
+  {
+   "variant": "trained from scratch",
+   "hours": 1,
+   "seed": 0,
+   "pinball": 0.18029413325324214,
+   "mae": 0.6503657048896563,
+   "coverage": 0.9056951149660422
+  },
+  {
+   "variant": "fine-tuned from BTC/ETH",
+   "hours": 1,
+   "seed": 1,
+   "pinball": 0.1347872828023506,
+   "mae": 0.5005494657673761,
+   "coverage": 0.9388484302975751
+  },
+  {
+   "variant": "trained from scratch",
+   "hours": 1,
+   "seed": 1,
+   "pinball": 0.2559403611885391,
+   "mae": 0.8680746240100584,
+   "coverage": 0.811649346752857
+  },
+  {
+   "variant": "fine-tuned from BTC/ETH",
+   "hours": 1,
+   "seed": 2,
+   "pinball": 0.1350882723455343,
+   "mae": 0.5015978728747933,
+   "coverage": 0.9396803316695306
+  },
+  {
+   "variant": "trained from scratch",
+   "hours": 1,
+   "seed": 2,
+   "pinball": 0.3159506994986879,
+   "mae": 1.0604757769204178,
+   "coverage": 0.7933338788424297
+  },
+  {
+   "variant": "fine-tuned from BTC/ETH",
+   "hours": 2,
+   "seed": 0,
+   "pinball": 0.1349262935431568,
+   "mae": 0.4967932620440229,
+   "coverage": 0.9166734855303712
+  },
+  {
+   "variant": "trained from scratch",
+   "hours": 2,
+   "seed": 0,
+   "pinball": 0.19463837703366782,
+   "mae": 0.7194829729404684,
+   "coverage": 0.8752284319341025
+  },
+  {
+   "variant": "fine-tuned from BTC/ETH",
+   "hours": 2,
+   "seed": 1,
+   "pinball": 0.132305681425892,
+   "mae": 0.48836831425736543,
+   "coverage": 0.926451736082699
+  },
+  {
+   "variant": "trained from scratch",
+   "hours": 2,
+   "seed": 1,
+   "pinball": 0.26939987497394896,
+   "mae": 0.9103144829662004,
+   "coverage": 0.8626271718080898
+  },
+  {
+   "variant": "fine-tuned from BTC/ETH",
+   "hours": 2,
+   "seed": 2,
+   "pinball": 0.13306311374456747,
+   "mae": 0.49160112422206886,
+   "coverage": 0.9230150287756048
+  },
+  {
+   "variant": "trained from scratch",
+   "hours": 2,
+   "seed": 2,
+   "pinball": 0.20605431395404059,
+   "mae": 0.7453715530706501,
+   "coverage": 0.8594086681395412
+  },
+  {
+   "variant": "fine-tuned from BTC/ETH",
+   "hours": 6,
+   "seed": 0,
+   "pinball": 0.12539497043681166,
+   "mae": 0.46721495506695426,
+   "coverage": 0.9187600578239642
+  },
+  {
+   "variant": "trained from scratch",
+   "hours": 6,
+   "seed": 0,
+   "pinball": 0.15005570108946073,
+   "mae": 0.5541254921701694,
+   "coverage": 0.8700188200638247
+  },
+  {
+   "variant": "fine-tuned from BTC/ETH",
+   "hours": 6,
+   "seed": 1,
+   "pinball": 0.12570688071216235,
+   "mae": 0.4629684898477245,
+   "coverage": 0.9346480102555711
+  },
+  {
+   "variant": "trained from scratch",
+   "hours": 6,
+   "seed": 1,
+   "pinball": 0.1521932909028337,
+   "mae": 0.5175380754039698,
+   "coverage": 0.9509860076916784
+  },
+  {
+   "variant": "fine-tuned from BTC/ETH",
+   "hours": 6,
+   "seed": 2,
+   "pinball": 0.12458232299866177,
+   "mae": 0.4593109543712233,
+   "coverage": 0.9343343425251617
+  },
+  {
+   "variant": "trained from scratch",
+   "hours": 6,
+   "seed": 2,
+   "pinball": 0.1533331914338737,
+   "mae": 0.5689473755188347,
+   "coverage": 0.9325341625071597
+  }
+ ]
+}

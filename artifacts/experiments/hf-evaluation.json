@@ -1,0 +1,25 @@
+{
+ "id": "hf-evaluation",
+ "kind": "evaluation",
+ "synthetic": false,
+ "created": "2026-12-24T19:40:41.374436+00:00",
+ "code": "4394ff4-dirty",
+ "config_hash": "a687449a1fca",
+ "config": {
+  "selection": "2026-12-24T19:08:21.740292+00:00",
+  "reps": 1000
+ },
+ "data_manifest_hash": "7e964c270369",
+ "hardware": "arm64 Darwin 24.6.0",
+ "versions": {
+  "torch": "2.16.0",
+  "lightgbm": "4.7.0",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.5.5",
+  "polars": "2.2.0",
+  "onnxruntime": "1.32.0"
+ },
+ "dataset": "hf",
+ "metrics_file": "artifacts/metrics/hf.json",
+ "deployed": "lstm-s1"
+}

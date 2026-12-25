@@ -1,0 +1,38 @@
+[
+ {
+  "name": "Tick-indexed book replaces sorted vectors",
+  "metric": "feature engine, 10M events (busy machine)",
+  "unit": "events/s",
+  "before": 11944969,
+  "after": 17355425,
+  "correctness": "feature hash 58b7dd51e705d9cc unchanged; container differential tests pass",
+  "kept": true
+ },
+ {
+  "name": "Tick-indexed book replaces sorted vectors",
+  "metric": "book only, 10M events",
+  "unit": "events/s",
+  "before": 25903447,
+  "after": 70629824,
+  "correctness": "identical checksums",
+  "kept": true
+ },
+ {
+  "name": "Rewritten CSV parser: no measurable gain",
+  "metric": "serial replay, 5 paired runs",
+  "unit": "s",
+  "before": 5.94,
+  "after": 5.91,
+  "correctness": "feature hash 9748447abef0b4ef unchanged; buffer-boundary test added",
+  "kept": true
+ },
+ {
+  "name": "Rewritten CSV parser: no measurable gain",
+  "metric": "threaded replay, 5 paired runs",
+  "unit": "s",
+  "before": 4.78,
+  "after": 4.75,
+  "correctness": "feature hash 9748447abef0b4ef unchanged",
+  "kept": true
+ }
+]

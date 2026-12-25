@@ -1,0 +1,39 @@
+{
+ "id": "hf-simulation",
+ "kind": "simulation",
+ "synthetic": false,
+ "created": "2026-12-24T19:45:48.495277+00:00",
+ "code": "a387705",
+ "config_hash": "7ddeed0b1e52",
+ "config": {
+  "profile": "local",
+  "splits": [
+   "test",
+   "forward",
+   "reserved_test",
+   "reserved_forward"
+  ],
+  "notional": 1000000,
+  "slots": 10,
+  "duration": 300,
+  "every": 600,
+  "latency_ms": [
+   100,
+   0,
+   500,
+   2000
+  ]
+ },
+ "data_manifest_hash": "7e964c270369",
+ "hardware": "arm64 Darwin 24.6.0",
+ "versions": {
+  "torch": "2.16.0",
+  "lightgbm": "4.7.0",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.5.5",
+  "polars": "2.2.0",
+  "onnxruntime": "1.32.0"
+ },
+ "dataset": "hf",
+ "summary_file": "simulations/summary.json"
+}

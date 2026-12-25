@@ -1,0 +1,385 @@
+{
+ "meta": {
+  "date": "2026-12-25T01:06:39.534413+00:00",
+  "cpu": "Apple M3",
+  "cores": 8,
+  "memory_gb": 24,
+  "os": "macOS-15.6-arm64-arm-64bit",
+  "compiler": "Apple clang version 16.0.0 (clang-1600.0.26.6)",
+  "build_type": "Release",
+  "flags": "-O3 -DNDEBUG -std=c++20",
+  "python": "3.12.16",
+  "dataset": "BTC-USD 2024-01-01 Tardis incremental L2 + trades",
+  "repetitions": 7,
+  "load_average_before": [
+   2.69384765625,
+   2.76708984375,
+   2.58984375
+  ],
+  "power_before": "AC Power, Low Power Mode off",
+  "load_average_after": [
+   2.662109375,
+   2.66162109375,
+   2.56591796875
+  ],
+  "power_after": "AC Power, Low Power Mode off"
+ },
+ "containers": [
+  {
+   "container": "ordered_map",
+   "events": 10000000,
+   "reps": 7,
+   "median_s": 0.87032,
+   "min_s": 0.85634,
+   "events_per_s": 11490014,
+   "final_levels": 27323,
+   "checksum": 6360027
+  },
+  {
+   "container": "sorted_vector",
+   "events": 10000000,
+   "reps": 7,
+   "median_s": 0.38605,
+   "min_s": 0.38486,
+   "events_per_s": 25903447,
+   "final_levels": 27323,
+   "checksum": 6360027
+  },
+  {
+   "container": "tick_array",
+   "events": 10000000,
+   "reps": 7,
+   "median_s": 0.14158,
+   "min_s": 0.14118,
+   "events_per_s": 70629824,
+   "final_levels": 27323,
+   "checksum": 6360027
+  }
+ ],
+ "features": {
+  "events": 10000000,
+  "rows": 26212,
+  "reps": 7,
+  "median_s": 0.32711,
+  "min_s": 0.32634,
+  "events_per_s": 30570659
+ },
+ "replay": [
+  {
+   "events": 35206507,
+   "samples": 86399,
+   "invalid_samples": 0,
+   "rejected": 0,
+   "seconds": 5.9748,
+   "events_per_s": 5892476,
+   "threads": 1,
+   "peak_rss_mb": 111.7,
+   "feature_hash": "9748447abef0b4ef",
+   "min_s": 5.9113,
+   "max_s": 5.9794,
+   "reps": 3
+  },
+  {
+   "events": 35206507,
+   "samples": 86399,
+   "invalid_samples": 0,
+   "rejected": 0,
+   "seconds": 4.7833,
+   "events_per_s": 7360265,
+   "threads": 2,
+   "peak_rss_mb": 151.6,
+   "feature_hash": "9748447abef0b4ef",
+   "min_s": 4.7402,
+   "max_s": 4.7887,
+   "reps": 3
+  }
+ ],
+ "python_vs_native": [
+  {
+   "task": "Book replay with best quotes after every event",
+   "fair": true,
+   "events": 250000,
+   "python_s": 0.10505395801737905,
+   "native_s": 0.00464,
+   "note": "Fair comparison: the Python book keeps sorted lists with bisect. Both start from decoded events in memory.",
+   "speedup": 22.640939227883415
+  },
+  {
+   "task": "Full features and labels vs the naive Python reference",
+   "fair": false,
+   "events": 252224,
+   "python_s": 42.8118443749845,
+   "native_s": 0.009525374975055456,
+   "note": "Not a fair speedup: the reference exists to check correctness and rescans the book on every event.",
+   "speedup": 4494.504886904492
+  }
+ ],
+ "binding": {
+  "single_event_call_us": 0.7539583137258887,
+  "batched_per_event_us": 0.037765537677046816
+ },
+ "micro": [
+  {
+   "name": "BM_Snapshot<MapBook>/1000",
+   "unit": "ns",
+   "median": 87827.6729559748,
+   "items_per_second": 22771866.004038796,
+   "cv": 0.0008182277980397461
+  },
+  {
+   "name": "BM_Snapshot<MapBook>/20000",
+   "unit": "ns",
+   "median": 2672076.9230769156,
+   "items_per_second": 14969628.925929165,
+   "cv": 0.005059664929491025
+  },
+  {
+   "name": "BM_Snapshot<VectorBook>/1000",
+   "unit": "ns",
+   "median": 231637.4172185428,
+   "items_per_second": 8634183.6479426,
+   "cv": 0.001009424353824802
+  },
+  {
+   "name": "BM_Snapshot<VectorBook>/20000",
+   "unit": "ns",
+   "median": 105651999.99999963,
+   "items_per_second": 378601.446257526,
+   "cv": 0.0017508004178715063
+  },
+  {
+   "name": "BM_Snapshot<TickArrayBook>/1000",
+   "unit": "ns",
+   "median": 31912.738741895802,
+   "items_per_second": 62670898.16939943,
+   "cv": 0.07828944833702646
+  },
+  {
+   "name": "BM_Snapshot<TickArrayBook>/20000",
+   "unit": "ns",
+   "median": 208288.60028860194,
+   "items_per_second": 192041234.8279096,
+   "cv": 0.00956843950253745
+  },
+  {
+   "name": "BM_Update<MapBook>/1000/0",
+   "unit": "ns",
+   "median": 12.772484706232863,
+   "items_per_second": 78293301.81245069,
+   "cv": 0.0014508580073509104
+  },
+  {
+   "name": "BM_Update<MapBook>/20000/0",
+   "unit": "ns",
+   "median": 17.573601004205837,
+   "items_per_second": 56903533.872236714,
+   "cv": 0.0008155040398704263
+  },
+  {
+   "name": "BM_Update<MapBook>/1000/1",
+   "unit": "ns",
+   "median": 53.79039397531329,
+   "items_per_second": 18590679.972690713,
+   "cv": 0.001329931713117274
+  },
+  {
+   "name": "BM_Update<MapBook>/20000/1",
+   "unit": "ns",
+   "median": 68.30786400679446,
+   "items_per_second": 14639602.841343889,
+   "cv": 0.0014912147882568097
+  },
+  {
+   "name": "BM_Update<VectorBook>/1000/0",
+   "unit": "ns",
+   "median": 14.167830948871332,
+   "items_per_second": 70582434.50312088,
+   "cv": 0.008994542389095557
+  },
+  {
+   "name": "BM_Update<VectorBook>/20000/0",
+   "unit": "ns",
+   "median": 14.164486937045362,
+   "items_per_second": 70599097.90199536,
+   "cv": 0.007637300062206264
+  },
+  {
+   "name": "BM_Update<VectorBook>/1000/1",
+   "unit": "ns",
+   "median": 29.264222037457422,
+   "items_per_second": 34171419.24087463,
+   "cv": 0.008073655302256108
+  },
+  {
+   "name": "BM_Update<VectorBook>/20000/1",
+   "unit": "ns",
+   "median": 29.42724592144207,
+   "items_per_second": 33982113.12976975,
+   "cv": 0.008957109047227102
+  },
+  {
+   "name": "BM_Update<TickArrayBook>/1000/0",
+   "unit": "ns",
+   "median": 8.757388857304274,
+   "items_per_second": 114189288.18787466,
+   "cv": 0.001080166562472787
+  },
+  {
+   "name": "BM_Update<TickArrayBook>/20000/0",
+   "unit": "ns",
+   "median": 8.735643468880747,
+   "items_per_second": 114473536.329903,
+   "cv": 0.000700404171958922
+  },
+  {
+   "name": "BM_Update<TickArrayBook>/1000/1",
+   "unit": "ns",
+   "median": 15.096325878367262,
+   "items_per_second": 66241283.346498266,
+   "cv": 0.0013570920951126917
+  },
+  {
+   "name": "BM_Update<TickArrayBook>/20000/1",
+   "unit": "ns",
+   "median": 14.85985887497409,
+   "items_per_second": 67295390.11195646,
+   "cv": 0.0017962267134138483
+  },
+  {
+   "name": "BM_TopK<MapBook>/10",
+   "unit": "ns",
+   "median": 12.197441595094876,
+   "items_per_second": null,
+   "cv": 0.0018819710492505484
+  },
+  {
+   "name": "BM_TopK<MapBook>/25",
+   "unit": "ns",
+   "median": 36.616519492776995,
+   "items_per_second": null,
+   "cv": 0.00032943292253085775
+  },
+  {
+   "name": "BM_TopK<VectorBook>/10",
+   "unit": "ns",
+   "median": 3.828482294377526,
+   "items_per_second": null,
+   "cv": 0.026684829485687053
+  },
+  {
+   "name": "BM_TopK<VectorBook>/25",
+   "unit": "ns",
+   "median": 8.577220537108104,
+   "items_per_second": null,
+   "cv": 0.0012318749943878793
+  },
+  {
+   "name": "BM_TopK<TickArrayBook>/10",
+   "unit": "ns",
+   "median": 11.86771477910511,
+   "items_per_second": null,
+   "cv": 0.0011432058052777449
+  },
+  {
+   "name": "BM_TopK<TickArrayBook>/25",
+   "unit": "ns",
+   "median": 38.18108753722067,
+   "items_per_second": null,
+   "cv": 0.0022575927811327653
+  },
+  {
+   "name": "BM_BestQuote",
+   "unit": "ns",
+   "median": 0.9792309838606895,
+   "items_per_second": null,
+   "cv": 0.0005756634603080742
+  },
+  {
+   "name": "BM_LiquidityCost/10000",
+   "unit": "ns",
+   "median": 12.489859306650452,
+   "items_per_second": null,
+   "cv": 0.0015040978792972275
+  },
+  {
+   "name": "BM_LiquidityCost/500000",
+   "unit": "ns",
+   "median": 39.63326689167578,
+   "items_per_second": null,
+   "cv": 0.0037381062079043913
+  },
+  {
+   "name": "BM_RollingStats/60",
+   "unit": "ns",
+   "median": 5.399848750142968,
+   "items_per_second": null,
+   "cv": 0.0009161092616940844
+  },
+  {
+   "name": "BM_RollingStats/300",
+   "unit": "ns",
+   "median": 5.562503717986475,
+   "items_per_second": null,
+   "cv": 0.0006332226422715575
+  },
+  {
+   "name": "BM_RecomputeStats/60",
+   "unit": "ns",
+   "median": 78.99335086694236,
+   "items_per_second": null,
+   "cv": 0.001254534234089256
+  },
+  {
+   "name": "BM_RecomputeStats/300",
+   "unit": "ns",
+   "median": 488.39350161623713,
+   "items_per_second": null,
+   "cv": 0.0007109104328258622
+  },
+  {
+   "name": "BM_FeatureEngine",
+   "unit": "ms",
+   "median": 5.997695652174088,
+   "items_per_second": 45374759.87154354,
+   "cv": 0.005457671906633089
+  }
+ ],
+ "optimizations": [
+  {
+   "name": "Tick-indexed book replaces sorted vectors",
+   "metric": "feature engine, 10M events (busy machine)",
+   "unit": "events/s",
+   "before": 11944969,
+   "after": 17355425,
+   "correctness": "feature hash 58b7dd51e705d9cc unchanged; container differential tests pass",
+   "kept": true
+  },
+  {
+   "name": "Tick-indexed book replaces sorted vectors",
+   "metric": "book only, 10M events",
+   "unit": "events/s",
+   "before": 25903447,
+   "after": 70629824,
+   "correctness": "identical checksums",
+   "kept": true
+  },
+  {
+   "name": "Rewritten CSV parser: no measurable gain",
+   "metric": "serial replay, 5 paired runs",
+   "unit": "s",
+   "before": 5.94,
+   "after": 5.91,
+   "correctness": "feature hash 9748447abef0b4ef unchanged; buffer-boundary test added",
+   "kept": true
+  },
+  {
+   "name": "Rewritten CSV parser: no measurable gain",
+   "metric": "threaded replay, 5 paired runs",
+   "unit": "s",
+   "before": 4.78,
+   "after": 4.75,
+   "correctness": "feature hash 9748447abef0b4ef unchanged",
+   "kept": true
+  }
+ ]
+}

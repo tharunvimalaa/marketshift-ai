@@ -1,0 +1,496 @@
+{
+ "id": "hourly-lightgbm",
+ "kind": "baseline",
+ "synthetic": false,
+ "created": "2026-12-24T14:27:03.993217+00:00",
+ "code": "52798ee",
+ "config_hash": "ef8e60bc8518",
+ "config": {
+  "profile": "local",
+  "hourly": {
+   "record": 10600374,
+   "venues": [
+    "Binance",
+    "Bequant",
+    "Bitstamp",
+    "CEXIO",
+    "Huobi",
+    "Kraken"
+   ],
+   "assets": [
+    "BTC",
+    "ETH"
+   ],
+   "reserved_asset": "XRP",
+   "notionals": [
+    1000,
+    10000,
+    50000
+   ],
+   "context": 24,
+   "horizon_steps": 1,
+   "splits": {
+    "train": [
+     "2022-01-01",
+     "2022-07-01"
+    ],
+    "val": [
+     "2022-07-01",
+     "2022-08-15"
+    ],
+    "calib": [
+     "2022-08-15",
+     "2022-10-01"
+    ],
+    "test": [
+     "2022-10-01",
+     "2023-01-01"
+    ]
+   }
+  },
+  "model": "lightgbm"
+ },
+ "data_manifest_hash": "184916fc80ca",
+ "hardware": "arm64 Darwin 24.6.0",
+ "versions": {
+  "torch": "2.16.0",
+  "lightgbm": "4.7.0",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.5.5",
+  "polars": "2.2.0",
+  "onnxruntime": "1.32.0"
+ },
+ "dataset": "hourly",
+ "model": "lightgbm",
+ "horizon": 1,
+ "context": 24,
+ "n_train": 48691,
+ "n_val": 12228,
+ "val": {
+  "pinball": 4.580979324847487,
+  "mae": 15.620810255691973,
+  "rmse": 70.78532228487848,
+  "corr": 0.5989197962882212,
+  "coverage": 0.8711390363638145,
+  "width": 44.599577524955485,
+  "n": 68011,
+  "missing_targets": 5357,
+  "cells": {
+   "BTC|buy_1000": {
+    "n": 6123,
+    "pinball": 1.272262341530328,
+    "mae": 4.258411359791027,
+    "rmse": 21.149778670245112,
+    "corr": 0.7126807575353287,
+    "coverage": 0.8520333170014699,
+    "width": 11.30388709058412,
+    "bias": 1.6142973687654227
+   },
+   "BTC|sell_1000": {
+    "n": 6123,
+    "pinball": 1.2993672080123324,
+    "mae": 4.291403476460592,
+    "rmse": 21.160299198971757,
+    "corr": 0.7053286877626713,
+    "coverage": 0.8575861505797812,
+    "width": 11.074992797590115,
+    "bias": 1.8517677265890224
+   },
+   "BTC|buy_10000": {
+    "n": 6013,
+    "pinball": 1.4602657708238413,
+    "mae": 5.170626917493451,
+    "rmse": 25.76115611603268,
+    "corr": 0.7121274634986045,
+    "coverage": 0.8762680858140696,
+    "width": 15.463545241419146,
+    "bias": 3.473488459210701
+   },
+   "BTC|sell_10000": {
+    "n": 6008,
+    "pinball": 1.543538433636552,
+    "mae": 5.363491628365206,
+    "rmse": 26.66527011345009,
+    "corr": 0.6482606575589914,
+    "coverage": 0.8893142476697736,
+    "width": 16.099854482522208,
+    "bias": 4.081740375642367
+   },
+   "BTC|buy_50000": {
+    "n": 4763,
+    "pinball": 2.4474428140295332,
+    "mae": 7.624957098502021,
+    "rmse": 38.04590449924763,
+    "corr": 0.6359634424181244,
+    "coverage": 0.8605920638253202,
+    "width": 22.10154881621146,
+    "bias": 4.953908001891527
+   },
+   "BTC|sell_50000": {
+    "n": 4806,
+    "pinball": 5.118604466711296,
+    "mae": 17.680564669278766,
+    "rmse": 85.31836186022743,
+    "corr": 0.6775946468832807,
+    "coverage": 0.861839367457345,
+    "width": 57.07647354403737,
+    "bias": 13.607121908970534
+   },
+   "ETH|buy_1000": {
+    "n": 6105,
+    "pinball": 0.9828474355430588,
+    "mae": 3.026153076408637,
+    "rmse": 13.686198714640675,
+    "corr": 0.4406455335611934,
+    "coverage": 0.9028665028665028,
+    "width": 9.183877765742729,
+    "bias": 0.9733059135791634
+   },
+   "ETH|sell_1000": {
+    "n": 6103,
+    "pinball": 1.2784454954983582,
+    "mae": 3.742606545274759,
+    "rmse": 21.767674001598337,
+    "corr": 0.33389548571260075,
+    "coverage": 0.8785843028019007,
+    "width": 9.913136060526078,
+    "bias": 1.6403912254284128
+   },
+   "ETH|buy_10000": {
+    "n": 6092,
+    "pinball": 2.7964116413159354,
+    "mae": 8.446169537403875,
+    "rmse": 44.618873432106604,
+    "corr": 0.4724611407358809,
+    "coverage": 0.8862442547603414,
+    "width": 22.79326989077051,
+    "bias": 5.3197996883129655
+   },
+   "ETH|sell_10000": {
+    "n": 6089,
+    "pinball": 5.440522330437039,
+    "mae": 16.069435722355895,
+    "rmse": 85.07224068720366,
+    "corr": 0.45087538833150925,
+    "coverage": 0.8686155362128428,
+    "width": 39.230072779147655,
+    "bias": 12.221394637685046
+   },
+   "ETH|buy_50000": {
+    "n": 5054,
+    "pinball": 8.92116778159945,
+    "mae": 32.55190811404877,
+    "rmse": 123.88890049895947,
+    "corr": 0.7783822864030868,
+    "coverage": 0.8796992481203008,
+    "width": 81.7681572626601,
+    "bias": 26.27229709404431
+   },
+   "ETH|sell_50000": {
+    "n": 4732,
+    "pinball": 22.410876179032115,
+    "mae": 79.22399492292068,
+    "rmse": 342.2892096258583,
+    "corr": 0.6188220650573824,
+    "coverage": 0.8400253592561285,
+    "width": 239.18611456825434,
+    "bias": 59.09151152232729
+   }
+  }
+ },
+ "train_seconds": 225.27629113197327,
+ "tuning_seconds": 675.2191429138184,
+ "tuning": [
+  {
+   "number": 0,
+   "value": 4.5506563934248145,
+   "params": {
+    "learning_rate": 0.023324074705634034,
+    "num_leaves": 66,
+    "min_data_in_leaf": 251,
+    "feature_fraction": 0.7064256244816588,
+    "bagging_fraction": 0.9867937071979616,
+    "lambda_l2": 1.4255533717547397
+   }
+  },
+  {
+   "number": 1,
+   "value": 4.62648825875279,
+   "params": {
+    "learning_rate": 0.05489605068669946,
+    "num_leaves": 8,
+    "min_data_in_leaf": 134,
+    "feature_fraction": 0.5499177505778919,
+    "bagging_fraction": 0.8075379976725643,
+    "lambda_l2": 16.404241128227348
+   }
+  },
+  {
+   "number": 2,
+   "value": 4.584486543875719,
+   "params": {
+    "learning_rate": 0.04309003282407973,
+    "num_leaves": 8,
+    "min_data_in_leaf": 144,
+    "feature_fraction": 0.8367154694037295,
+    "bagging_fraction": 0.5280312121479493,
+    "lambda_l2": 0.6434219125545069
+   }
+  },
+  {
+   "number": 3,
+   "value": 4.63209292128636,
+   "params": {
+    "learning_rate": 0.13058470483175919,
+    "num_leaves": 7,
+    "min_data_in_leaf": 456,
+    "feature_fraction": 0.8650906502895519,
+    "bagging_fraction": 0.5381817274125789,
+    "lambda_l2": 1.5630025153912799
+   }
+  },
+  {
+   "number": 4,
+   "value": 4.63110854797183,
+   "params": {
+    "learning_rate": 0.12490304323087162,
+    "num_leaves": 10,
+    "min_data_in_leaf": 343,
+    "feature_fraction": 0.7252869013714244,
+    "bagging_fraction": 0.8014079445303482,
+    "lambda_l2": 0.7430387087024326
+   }
+  },
+  {
+   "number": 5,
+   "value": 4.591513357958535,
+   "params": {
+    "learning_rate": 0.030219376492456346,
+    "num_leaves": 28,
+    "min_data_in_leaf": 196,
+    "feature_fraction": 0.5341808083961119,
+    "bagging_fraction": 0.6195342314683558,
+    "lambda_l2": 22.473565355202236
+   }
+  },
+  {
+   "number": 6,
+   "value": 4.605490363536012,
+   "params": {
+    "learning_rate": 0.09411170766983924,
+    "num_leaves": 17,
+    "min_data_in_leaf": 412,
+    "feature_fraction": 0.3932343338314866,
+    "bagging_fraction": 0.6717057595278403,
+    "lambda_l2": 0.25817457084339157
+   }
+  },
+  {
+   "number": 7,
+   "value": 4.558684508574007,
+   "params": {
+    "learning_rate": 0.07521332706115252,
+    "num_leaves": 20,
+    "min_data_in_leaf": 270,
+    "feature_fraction": 0.703526885756329,
+    "bagging_fraction": 0.6477950974683008,
+    "lambda_l2": 42.23700126484411
+   }
+  },
+  {
+   "number": 8,
+   "value": 4.604332670035524,
+   "params": {
+    "learning_rate": 0.028769758579967716,
+    "num_leaves": 59,
+    "min_data_in_leaf": 236,
+    "feature_fraction": 0.4985175008794596,
+    "bagging_fraction": 0.7806279211803032,
+    "lambda_l2": 1.2348801342720352
+   }
+  },
+  {
+   "number": 9,
+   "value": 4.65705599259972,
+   "params": {
+    "learning_rate": 0.046140324455159226,
+    "num_leaves": 7,
+    "min_data_in_leaf": 70,
+    "feature_fraction": 0.6965760756076489,
+    "bagging_fraction": 0.7146073580591183,
+    "lambda_l2": 6.090344428435488
+   }
+  },
+  {
+   "number": 10,
+   "value": 4.657770074775319,
+   "params": {
+    "learning_rate": 0.020251803565249544,
+    "num_leaves": 43,
+    "min_data_in_leaf": 1288,
+    "feature_fraction": 0.8705029073659363,
+    "bagging_fraction": 0.8802042529999432,
+    "lambda_l2": 13.134091706548098
+   }
+  },
+  {
+   "number": 11,
+   "value": 4.620888295740167,
+   "params": {
+    "learning_rate": 0.021305384566160712,
+    "num_leaves": 46,
+    "min_data_in_leaf": 762,
+    "feature_fraction": 0.707958845316097,
+    "bagging_fraction": 0.9820331889339886,
+    "lambda_l2": 0.38344929417319
+   }
+  },
+  {
+   "number": 12,
+   "value": 4.596287938453659,
+   "params": {
+    "learning_rate": 0.03476937563247849,
+    "num_leaves": 21,
+    "min_data_in_leaf": 271,
+    "feature_fraction": 0.8124288693556398,
+    "bagging_fraction": 0.9222719835674323,
+    "lambda_l2": 2.01514553083542
+   }
+  },
+  {
+   "number": 13,
+   "value": 4.568901514906973,
+   "params": {
+    "learning_rate": 0.08322952435760751,
+    "num_leaves": 28,
+    "min_data_in_leaf": 227,
+    "feature_fraction": 0.6272436198762574,
+    "bagging_fraction": 0.8935017218275706,
+    "lambda_l2": 51.8080135905149
+   }
+  },
+  {
+   "number": 14,
+   "value": 4.6218226044658826,
+   "params": {
+    "learning_rate": 0.06118379247452106,
+    "num_leaves": 36,
+    "min_data_in_leaf": 250,
+    "feature_fraction": 0.6944926227858966,
+    "bagging_fraction": 0.7103662890744668,
+    "lambda_l2": 12.037550400792723
+   }
+  }
+ ],
+ "chosen": {
+  "learning_rate": 0.023324074705634034,
+  "num_leaves": 66,
+  "min_data_in_leaf": 251,
+  "feature_fraction": 0.7064256244816588,
+  "bagging_fraction": 0.9867937071979616,
+  "lambda_l2": 1.4255533717547397
+ },
+ "importance": [
+  {
+   "feature": "mean_log_spread_bps",
+   "gain": 0.04397916224026812
+  },
+  {
+   "feature": "mean_log_cost_buy_1000",
+   "gain": 0.03920040813208589
+  },
+  {
+   "feature": "mean_log_cost_buy_10000",
+   "gain": 0.03539904494961212
+  },
+  {
+   "feature": "mean_log_cost_sell_10000",
+   "gain": 0.031307709652009366
+  },
+  {
+   "feature": "log_cost60_buy_10000",
+   "gain": 0.028523052682896597
+  },
+  {
+   "feature": "log_cost60_sell_10000",
+   "gain": 0.02676700966505518
+  },
+  {
+   "feature": "log_cost60_sell_1000",
+   "gain": 0.024859228950360072
+  },
+  {
+   "feature": "log_cost60_buy_1000",
+   "gain": 0.021826552917611097
+  },
+  {
+   "feature": "mean_log_cost60_buy_10000",
+   "gain": 0.021004288816506306
+  },
+  {
+   "feature": "log_spread_bps",
+   "gain": 0.02070219884608799
+  },
+  {
+   "feature": "mean_log_spread_dev_60",
+   "gain": 0.019759124740857285
+  },
+  {
+   "feature": "mean_log_cost60_buy_1000",
+   "gain": 0.018691118636348862
+  },
+  {
+   "feature": "mean_log_cost60_sell_10000",
+   "gain": 0.018623913845355864
+  },
+  {
+   "feature": "mean_log_cost_sell_1000",
+   "gain": 0.018002095059910808
+  },
+  {
+   "feature": "mean_log_cost60_sell_1000",
+   "gain": 0.017446395374750574
+  },
+  {
+   "feature": "spread_cv_60",
+   "gain": 0.015415462966276312
+  },
+  {
+   "feature": "mean_log_cost_sell_50000",
+   "gain": 0.014541538214068176
+  },
+  {
+   "feature": "mean_log_usd_bid_1bps",
+   "gain": 0.013777959413406763
+  },
+  {
+   "feature": "tod_sin",
+   "gain": 0.013266988115660263
+  },
+  {
+   "feature": "mean_log_cost_buy_50000",
+   "gain": 0.012785429244960138
+  },
+  {
+   "feature": "log_cost60_buy_50000",
+   "gain": 0.011812889790833236
+  },
+  {
+   "feature": "log_cost60_sell_50000",
+   "gain": 0.011785579666674593
+  },
+  {
+   "feature": "mean_log_usd_ask_1bps",
+   "gain": 0.011071719724743656
+  },
+  {
+   "feature": "mean_ret_1_bps",
+   "gain": 0.010846343326746376
+  },
+  {
+   "feature": "mean_spread_cv_60",
+   "gain": 0.010501201363076026
+  }
+ ],
+ "params": 5594
+}

@@ -1,0 +1,96 @@
+{
+ "id": "hf-lstm-ctl-s2",
+ "kind": "crossvenue",
+ "synthetic": false,
+ "created": "2026-12-24T22:58:59.531072+00:00",
+ "code": "209ea3d",
+ "config_hash": "af625ff4abe1",
+ "config": {
+  "features": 56,
+  "hp": {
+   "dropout": 0.19721983883392746,
+   "width": 96
+  },
+  "tc": {
+   "lr": 0.001603354700655256,
+   "weight_decay": 0.004246091556540973,
+   "loss": "log",
+   "batch": 512,
+   "epochs": 12
+  },
+  "seed": 2
+ },
+ "data_manifest_hash": "60e5fd615de7",
+ "hardware": "arm64 Darwin 24.6.0",
+ "versions": {
+  "torch": "2.16.0",
+  "lightgbm": "4.7.0",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.5.5",
+  "polars": "2.2.0",
+  "onnxruntime": "1.32.0"
+ },
+ "dataset": "hf",
+ "model": "lstm-ctl-s2",
+ "n_train": 414264,
+ "n_val": 69044,
+ "history": [
+  {
+   "epoch": 0,
+   "train_loss": 0.149053271484375,
+   "val_pinball": 0.09497292973963106,
+   "seconds": 10.38898515701294
+  },
+  {
+   "epoch": 1,
+   "train_loss": 0.134846669921875,
+   "val_pinball": 0.09367894525775117,
+   "seconds": 20.46652913093567
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.133743935546875,
+   "val_pinball": 0.09315848641502866,
+   "seconds": 30.52664089202881
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.13373892578125,
+   "val_pinball": 0.09339684003554222,
+   "seconds": 40.3104829788208
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.13293501953125,
+   "val_pinball": 0.09343003087648775,
+   "seconds": 50.231407165527344
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.1327605078125,
+   "val_pinball": 0.0934947192676549,
+   "seconds": 60.36353516578674
+  }
+ ],
+ "best_val_pinball": 0.09315848641502866,
+ "train_seconds": 60.37112998962402,
+ "params": 63618,
+ "device": "mps",
+ "train_config": {
+  "lr": 0.001603354700655256,
+  "weight_decay": 0.004246091556540973,
+  "batch": 512,
+  "epochs": 12,
+  "patience": 3,
+  "clip": 1.0,
+  "warmup": 0.05,
+  "loss": "log",
+  "epoch_samples": 100000
+ },
+ "hp": {
+  "dropout": 0.19721983883392746,
+  "width": 96
+ },
+ "seed": 2,
+ "arch": "lstm"
+}

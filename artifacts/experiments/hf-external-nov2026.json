@@ -1,0 +1,26 @@
+{
+ "id": "hf-external-nov2026",
+ "kind": "external_test",
+ "synthetic": false,
+ "created": "2026-12-24T21:52:35.264268+00:00",
+ "code": "a1acbdc",
+ "config_hash": "155ee1ed8168",
+ "config": {
+  "selection": "2026-12-24T19:08:21.740292+00:00",
+  "profile": "nov2026",
+  "block_hours": 24
+ },
+ "data_manifest_hash": "7fb2110dab1c",
+ "hardware": "arm64 Darwin 24.6.0",
+ "versions": {
+  "torch": "2.16.0",
+  "lightgbm": "4.7.0",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.5.5",
+  "polars": "2.2.0",
+  "onnxruntime": "1.32.0"
+ },
+ "dataset": "hf",
+ "metrics_file": "artifacts/nov2026/metrics/external_test.json",
+ "deployed": "lstm-s1"
+}

@@ -1,0 +1,39 @@
+# Ten contiguous Coinbase days (Tardis trial) for one out-of-time test. Same settings as local.yaml except the days.
+profile: local
+seed: 7
+paths: {raw: data/raw, validated: data/validated, features: data/features, manifests: data/manifests, artifacts: artifacts}
+download:
+  concurrency: 4
+  max_total_gb: 32
+  min_free_gb: 25
+  timeout_s: 60
+  retries: 8
+hourly:                       # Dataset A (Zenodo 10600374), 2022, UTC calendar months, end-exclusive
+  record: 10600374
+  venues: [Binance, Bequant, Bitstamp, CEXIO, Huobi, Kraken]
+  assets: [BTC, ETH]
+  reserved_asset: XRP
+  notionals: [1000, 10000, 50000]
+  context: 24
+  horizon_steps: 1
+  splits:
+    train: ["2022-01-01", "2022-07-01"]
+    val:   ["2022-07-01", "2022-08-15"]
+    calib: ["2022-08-15", "2022-10-01"]
+    test:  ["2022-10-01", "2023-01-01"]
+hf:                           # Dataset B (Tardis free first-of-month samples), coinbase spot
+  exchange: coinbase
+  assets: [BTC-USD, ETH-USD]
+  reserved_asset: SOL-USD
+  sample_us: 1000000
+  stride: 5
+  context: 64
+  horizon_s: 30
+  secondary_horizons_s: [5, 60]
+  notionals: [10000, 100000, 500000]
+  top_k: 25
+  license: Tardis.dev free trial (2026-11-01 to 2026-11-10); no redistribution
+  splits:                     # out-of-time test of the frozen models; nothing is fitted, tuned or selected here
+    test: [2026-11-01, 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-07, 2026-11-08, 2026-11-09, 2026-11-10]
+  reserved_splits:
+    test: [2026-11-01, 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-07, 2026-11-08, 2026-11-09, 2026-11-10]

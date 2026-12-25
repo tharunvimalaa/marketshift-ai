@@ -1,0 +1,44 @@
+# Binance trades as extra inputs for the Coinbase forecast. Coinbase settings as in nov2026.yaml.
+profile: local
+seed: 7
+paths: {raw: data/raw, validated: data/validated, features: data/features, manifests: data/manifests, artifacts: artifacts}
+download:
+  concurrency: 4
+  max_total_gb: 5
+  min_free_gb: 25
+  timeout_s: 60
+  retries: 8
+hourly:                       # Dataset A (Zenodo 10600374), 2022, UTC calendar months, end-exclusive
+  record: 10600374
+  venues: [Binance, Bequant, Bitstamp, CEXIO, Huobi, Kraken]
+  assets: [BTC, ETH]
+  reserved_asset: XRP
+  notionals: [1000, 10000, 50000]
+  context: 24
+  horizon_steps: 1
+  splits:
+    train: ["2022-01-01", "2022-07-01"]
+    val:   ["2022-07-01", "2022-08-15"]
+    calib: ["2022-08-15", "2022-10-01"]
+    test:  ["2022-10-01", "2023-01-01"]
+hf:                           # Dataset B (Tardis free first-of-month samples), coinbase spot
+  exchange: coinbase
+  assets: [BTC-USD, ETH-USD]
+  reserved_asset: SOL-USD
+  sample_us: 1000000
+  stride: 5
+  context: 64
+  horizon_s: 30
+  secondary_horizons_s: [5, 60]
+  notionals: [10000, 100000, 500000]
+  top_k: 25
+  license: Tardis.dev free trial (2026-11-01 to 2026-11-10); no redistribution
+  splits:                     # out-of-time test of the frozen models; nothing is fitted, tuned or selected here
+    test: [2026-11-01, 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-07, 2026-11-08, 2026-11-09, 2026-11-10]
+  reserved_splits:
+    test: [2026-11-01, 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-07, 2026-11-08, 2026-11-09, 2026-11-10]
+binance:                      # official archive, data.binance.vision; days of the local.yaml splits plus the ten November days
+  symbols: {BTC-USD: BTCUSDT, ETH-USD: ETHUSDT}
+  days: [2024-01-01, 2024-02-01, 2024-03-01, 2024-04-01, 2024-05-01, 2024-06-01, 2024-07-01, 2024-08-01, 2024-09-01, 2024-10-01, 2024-11-01, 2024-12-01,
+         2025-01-01, 2025-03-01, 2025-05-01, 2025-07-01, 2025-09-01, 2025-11-01, 2026-01-01, 2026-04-01,
+         2026-11-01, 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-07, 2026-11-08, 2026-11-09, 2026-11-10]

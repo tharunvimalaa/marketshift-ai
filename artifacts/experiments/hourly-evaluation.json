@@ -1,0 +1,25 @@
+{
+ "id": "hourly-evaluation",
+ "kind": "evaluation",
+ "synthetic": false,
+ "created": "2026-12-24T19:22:38.975335+00:00",
+ "code": "4394ff4",
+ "config_hash": "3c1f4ab4496d",
+ "config": {
+  "selection": "2026-12-24T14:55:41.973920+00:00",
+  "reps": 1000
+ },
+ "data_manifest_hash": "7e964c270369",
+ "hardware": "arm64 Darwin 24.6.0",
+ "versions": {
+  "torch": "2.16.0",
+  "lightgbm": "4.7.0",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.5.5",
+  "polars": "2.2.0",
+  "onnxruntime": "1.32.0"
+ },
+ "dataset": "hourly",
+ "metrics_file": "artifacts/metrics/hourly.json",
+ "deployed": "lightgbm"
+}

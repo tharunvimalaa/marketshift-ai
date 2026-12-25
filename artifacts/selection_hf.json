@@ -1,0 +1,110 @@
+{
+ "dataset": "hf",
+ "frozen_at": "2026-12-24T19:08:21.740292+00:00",
+ "rule": "lowest native p50 among models within 1% of best validation pinball",
+ "deployed": "lstm-s1",
+ "best_statistical": "decayed_mean",
+ "candidates": [
+  {
+   "name": "lightgbm",
+   "val_pinball": 0.09289408647087226,
+   "size_bytes": 8608942,
+   "model": "hf-lightgbm",
+   "threads": 1,
+   "iters": 5000,
+   "load_ms": 434.651,
+   "first_us": 6056.58,
+   "p50_us": 2467.42,
+   "p95_us": 3502.38,
+   "p99_us": 4154.38,
+   "batch": 256,
+   "batched_rows_per_s": 1652,
+   "peak_rss_mb": 229.0
+  },
+  {
+   "name": "transformer-s1",
+   "val_pinball": 0.09244651762430889,
+   "size_bytes": 1839357,
+   "model": "hf-transformer-s1",
+   "threads": 1,
+   "iters": 5000,
+   "load_ms": 110.388,
+   "first_us": 8178.04,
+   "p50_us": 7819.88,
+   "p95_us": 8549.5,
+   "p99_us": 9560.92,
+   "batch": 256,
+   "batched_rows_per_s": 140,
+   "peak_rss_mb": 312.4
+  },
+  {
+   "name": "lstm-s1",
+   "val_pinball": 0.09232061021060546,
+   "size_bytes": 326182,
+   "model": "hf-lstm-s1",
+   "threads": 1,
+   "iters": 5000,
+   "load_ms": 92.117,
+   "first_us": 1519.33,
+   "p50_us": 1531.79,
+   "p95_us": 1705.0,
+   "p99_us": 1946.62,
+   "batch": 256,
+   "batched_rows_per_s": 1162,
+   "peak_rss_mb": 126.8
+  },
+  {
+   "name": "tcn-s0",
+   "val_pinball": 0.09218395353607911,
+   "size_bytes": 1056855,
+   "model": "hf-tcn-s0",
+   "threads": 1,
+   "iters": 5000,
+   "load_ms": 87.802,
+   "first_us": 4662.88,
+   "p50_us": 3630.88,
+   "p95_us": 4059.79,
+   "p99_us": 4931.5,
+   "batch": 256,
+   "batched_rows_per_s": 264,
+   "peak_rss_mb": 164.5
+  }
+ ],
+ "families": {
+  "transformer": [
+   "transformer-s2",
+   "transformer-s0",
+   "transformer-s1"
+  ],
+  "lstm": [
+   "lstm-s2",
+   "lstm-s1",
+   "lstm-s0"
+  ],
+  "tcn": [
+   "tcn-s0",
+   "tcn-s1",
+   "tcn-s2"
+  ]
+ },
+ "val": {
+  "rolling_mean": 0.0962350224181905,
+  "transformer-s2": 0.09247641240338382,
+  "lstm-s2": 0.09315848641502866,
+  "rolling_median": 0.09687453161884295,
+  "persistence": 0.1219168462529518,
+  "seasonal_median": 0.18232388785796497,
+  "tcn-s0": 0.09218395353607911,
+  "decayed_mean": 0.09418258415492363,
+  "tcn-s1": 0.0923662538232861,
+  "ridge": 0.09608091645197026,
+  "har": 0.09759500624359112,
+  "tcn-s2": 0.09255135448963547,
+  "lightgbm": 0.09289408647087226,
+  "ema": 0.09755806255276434,
+  "transformer-s0": 0.0924522654724338,
+  "lstm-s1": 0.09232061021060546,
+  "lstm-s0": 0.09243342588575663,
+  "transformer-s1": 0.09244651762430889
+ }
+}

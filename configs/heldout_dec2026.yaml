@@ -1,0 +1,38 @@
+# Held-out coins, December 2026, converted from Hugging Face recordings by scripts/convert_lobstream.py. Test only.
+profile: local
+seed: 7
+paths: {raw: data/raw, validated: data/validated, features: data/features, manifests: data/manifests, artifacts: artifacts}
+download:
+  concurrency: 4
+  max_total_gb: 32
+  min_free_gb: 25
+  timeout_s: 60
+  retries: 8
+hourly:                       # Dataset A (Zenodo 10600374), 2022, UTC calendar months, end-exclusive
+  record: 10600374
+  venues: [Binance, Bequant, Bitstamp, CEXIO, Huobi, Kraken]
+  assets: [BTC, ETH]
+  reserved_asset: XRP
+  notionals: [1000, 10000, 50000]
+  context: 24
+  horizon_steps: 1
+  splits:
+    train: ["2022-01-01", "2022-07-01"]
+    val:   ["2022-07-01", "2022-08-15"]
+    calib: ["2022-08-15", "2022-10-01"]
+    test:  ["2022-10-01", "2023-01-01"]
+hf:                           # Dataset B (Tardis free first-of-month samples), coinbase spot
+  exchange: coinbase
+  source: lobstream_csv
+  assets: [SOL-USD, XRP-USD, DOGE-USD]
+  reserved_asset: SOL-USD
+  sample_us: 1000000
+  stride: 5
+  context: 64
+  horizon_s: 30
+  secondary_horizons_s: [5, 60]
+  notionals: [10000, 100000, 500000]
+  top_k: 25
+  license: CC BY-NC-SA 4.0 (Goooddy/crypto-lob-stream)
+  splits:
+    test: [2026-12-13, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23]

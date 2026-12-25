@@ -1,0 +1,44 @@
+# Research profile: every free first-of-month day from 2023 on. About 60 GB of downloads; a CUDA GPU is recommended.
+# NOT RUN in this repository: see BLOCKERS.md. Test, calibration and forward days match the local profile.
+profile: research
+seed: 7
+paths: {raw: data/raw, validated: data/validated, features: data/features_research, manifests: data/manifests, artifacts: artifacts}
+download:
+  concurrency: 4
+  max_total_gb: 90
+  min_free_gb: 25
+  timeout_s: 60
+  retries: 8
+hourly:                       # Dataset A (Zenodo 10600374), 2022, UTC calendar months, end-exclusive
+  record: 10600374
+  venues: [Binance, Bequant, Bitstamp, CEXIO, Huobi, Kraken]
+  assets: [BTC, ETH]
+  reserved_asset: XRP
+  notionals: [1000, 10000, 50000]
+  context: 24
+  horizon_steps: 1
+  splits:
+    train: ["2022-01-01", "2022-07-01"]
+    val:   ["2022-07-01", "2022-08-15"]
+    calib: ["2022-08-15", "2022-10-01"]
+    test:  ["2022-10-01", "2023-01-01"]
+hf:                           # Dataset B (Tardis free first-of-month samples), coinbase spot
+  exchange: coinbase
+  assets: [BTC-USD, ETH-USD]
+  reserved_asset: SOL-USD
+  sample_us: 1000000
+  stride: 5
+  context: 64
+  horizon_s: 30
+  secondary_horizons_s: [5, 60]
+  notionals: [10000, 100000, 500000]
+  top_k: 25
+  splits:
+    train: [2023-01-01, 2023-02-01, 2023-03-01, 2023-04-01, 2023-05-01, 2023-06-01, 2023-07-01, 2023-08-01, 2023-09-01, 2023-10-01, 2023-11-01, 2023-12-01, 2024-01-01, 2024-02-01, 2024-03-01, 2024-04-01, 2024-05-01, 2024-06-01, 2024-07-01, 2024-08-01, 2024-09-01, 2024-10-01, 2024-11-01, 2024-12-01]
+    val:   [2025-01-01, 2025-02-01, 2025-03-01, 2025-04-01]
+    calib: [2025-05-01, 2025-07-01]
+    test:  [2025-09-01, 2025-11-01, 2026-01-01, 2026-04-01]
+    forward: [2026-07-01, 2026-10-01, 2026-12-01]
+  reserved_splits:            # SOL never enters pretraining or supervised training
+    adapt: [2025-01-01, 2025-03-01]
+    test:  [2025-09-01, 2025-11-01, 2026-01-01, 2026-04-01]

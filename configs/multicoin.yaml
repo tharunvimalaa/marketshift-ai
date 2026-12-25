@@ -1,0 +1,45 @@
+# Nine more Coinbase coins, 1 to 10 November 2026 (Tardis trial): training and validation for the multi-coin experiment.
+profile: local
+seed: 7
+paths: {raw: data/raw, validated: data/validated, features: data/features, manifests: data/manifests, artifacts: artifacts}
+download:
+  concurrency: 4
+  max_total_gb: 32
+  min_free_gb: 25
+  timeout_s: 60
+  retries: 8
+hourly:                       # Dataset A (Zenodo 10600374), 2022, UTC calendar months, end-exclusive
+  record: 10600374
+  venues: [Binance, Bequant, Bitstamp, CEXIO, Huobi, Kraken]
+  assets: [BTC, ETH]
+  reserved_asset: XRP
+  notionals: [1000, 10000, 50000]
+  context: 24
+  horizon_steps: 1
+  splits:
+    train: ["2022-01-01", "2022-07-01"]
+    val:   ["2022-07-01", "2022-08-15"]
+    calib: ["2022-08-15", "2022-10-01"]
+    test:  ["2022-10-01", "2023-01-01"]
+hf:                           # Dataset B (Tardis free first-of-month samples), coinbase spot
+  exchange: coinbase
+  assets: [ADA-USD, LINK-USD, AVAX-USD, LTC-USD, BCH-USD, DOT-USD, SUI-USD, HBAR-USD, XLM-USD]
+  reserved_asset: SOL-USD
+  sample_us: 1000000
+  stride: 5
+  context: 64
+  horizon_s: 30
+  secondary_horizons_s: [5, 60]
+  notionals: [10000, 100000, 500000]
+  top_k: 25
+  license: Tardis.dev free trial (2026-11-01 to 2026-11-10); no redistribution
+  splits:
+    train: [2026-11-01, 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-07]
+    val:   [2026-11-08, 2026-11-09, 2026-11-10]
+lobstream:                    # Hugging Face Goooddy/crypto-lob-stream, CC BY-NC-SA 4.0: held-out coins, December 2026
+  repo: Goooddy/crypto-lob-stream
+  revision: 9d7f107395f6bb6fd3dbbb9f1405cdee3cec0a0c
+  exchange: coinbase
+  assets: [SOL-USD, XRP-USD, DOGE-USD]
+  days: [2026-12-13, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23]  # at least 95% available
+  warmup_days: [2026-12-12, 2026-12-19]  # incomplete days, used only to carry the book into the next day

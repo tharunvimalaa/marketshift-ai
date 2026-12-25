@@ -1,0 +1,182 @@
+[
+ {
+  "number": 0,
+  "value": 4.5506563934248145,
+  "params": {
+   "learning_rate": 0.023324074705634034,
+   "num_leaves": 66,
+   "min_data_in_leaf": 251,
+   "feature_fraction": 0.7064256244816588,
+   "bagging_fraction": 0.9867937071979616,
+   "lambda_l2": 1.4255533717547397
+  }
+ },
+ {
+  "number": 1,
+  "value": 4.62648825875279,
+  "params": {
+   "learning_rate": 0.05489605068669946,
+   "num_leaves": 8,
+   "min_data_in_leaf": 134,
+   "feature_fraction": 0.5499177505778919,
+   "bagging_fraction": 0.8075379976725643,
+   "lambda_l2": 16.404241128227348
+  }
+ },
+ {
+  "number": 2,
+  "value": 4.584486543875719,
+  "params": {
+   "learning_rate": 0.04309003282407973,
+   "num_leaves": 8,
+   "min_data_in_leaf": 144,
+   "feature_fraction": 0.8367154694037295,
+   "bagging_fraction": 0.5280312121479493,
+   "lambda_l2": 0.6434219125545069
+  }
+ },
+ {
+  "number": 3,
+  "value": 4.63209292128636,
+  "params": {
+   "learning_rate": 0.13058470483175919,
+   "num_leaves": 7,
+   "min_data_in_leaf": 456,
+   "feature_fraction": 0.8650906502895519,
+   "bagging_fraction": 0.5381817274125789,
+   "lambda_l2": 1.5630025153912799
+  }
+ },
+ {
+  "number": 4,
+  "value": 4.63110854797183,
+  "params": {
+   "learning_rate": 0.12490304323087162,
+   "num_leaves": 10,
+   "min_data_in_leaf": 343,
+   "feature_fraction": 0.7252869013714244,
+   "bagging_fraction": 0.8014079445303482,
+   "lambda_l2": 0.7430387087024326
+  }
+ },
+ {
+  "number": 5,
+  "value": 4.591513357958535,
+  "params": {
+   "learning_rate": 0.030219376492456346,
+   "num_leaves": 28,
+   "min_data_in_leaf": 196,
+   "feature_fraction": 0.5341808083961119,
+   "bagging_fraction": 0.6195342314683558,
+   "lambda_l2": 22.473565355202236
+  }
+ },
+ {
+  "number": 6,
+  "value": 4.605490363536012,
+  "params": {
+   "learning_rate": 0.09411170766983924,
+   "num_leaves": 17,
+   "min_data_in_leaf": 412,
+   "feature_fraction": 0.3932343338314866,
+   "bagging_fraction": 0.6717057595278403,
+   "lambda_l2": 0.25817457084339157
+  }
+ },
+ {
+  "number": 7,
+  "value": 4.558684508574007,
+  "params": {
+   "learning_rate": 0.07521332706115252,
+   "num_leaves": 20,
+   "min_data_in_leaf": 270,
+   "feature_fraction": 0.703526885756329,
+   "bagging_fraction": 0.6477950974683008,
+   "lambda_l2": 42.23700126484411
+  }
+ },
+ {
+  "number": 8,
+  "value": 4.604332670035524,
+  "params": {
+   "learning_rate": 0.028769758579967716,
+   "num_leaves": 59,
+   "min_data_in_leaf": 236,
+   "feature_fraction": 0.4985175008794596,
+   "bagging_fraction": 0.7806279211803032,
+   "lambda_l2": 1.2348801342720352
+  }
+ },
+ {
+  "number": 9,
+  "value": 4.65705599259972,
+  "params": {
+   "learning_rate": 0.046140324455159226,
+   "num_leaves": 7,
+   "min_data_in_leaf": 70,
+   "feature_fraction": 0.6965760756076489,
+   "bagging_fraction": 0.7146073580591183,
+   "lambda_l2": 6.090344428435488
+  }
+ },
+ {
+  "number": 10,
+  "value": 4.657770074775319,
+  "params": {
+   "learning_rate": 0.020251803565249544,
+   "num_leaves": 43,
+   "min_data_in_leaf": 1288,
+   "feature_fraction": 0.8705029073659363,
+   "bagging_fraction": 0.8802042529999432,
+   "lambda_l2": 13.134091706548098
+  }
+ },
+ {
+  "number": 11,
+  "value": 4.620888295740167,
+  "params": {
+   "learning_rate": 0.021305384566160712,
+   "num_leaves": 46,
+   "min_data_in_leaf": 762,
+   "feature_fraction": 0.707958845316097,
+   "bagging_fraction": 0.9820331889339886,
+   "lambda_l2": 0.38344929417319
+  }
+ },
+ {
+  "number": 12,
+  "value": 4.596287938453659,
+  "params": {
+   "learning_rate": 0.03476937563247849,
+   "num_leaves": 21,
+   "min_data_in_leaf": 271,
+   "feature_fraction": 0.8124288693556398,
+   "bagging_fraction": 0.9222719835674323,
+   "lambda_l2": 2.01514553083542
+  }
+ },
+ {
+  "number": 13,
+  "value": 4.568901514906973,
+  "params": {
+   "learning_rate": 0.08322952435760751,
+   "num_leaves": 28,
+   "min_data_in_leaf": 227,
+   "feature_fraction": 0.6272436198762574,
+   "bagging_fraction": 0.8935017218275706,
+   "lambda_l2": 51.8080135905149
+  }
+ },
+ {
+  "number": 14,
+  "value": 4.6218226044658826,
+  "params": {
+   "learning_rate": 0.06118379247452106,
+   "num_leaves": 36,
+   "min_data_in_leaf": 250,
+   "feature_fraction": 0.6944926227858966,
+   "bagging_fraction": 0.7103662890744668,
+   "lambda_l2": 12.037550400792723
+  }
+ }
+]

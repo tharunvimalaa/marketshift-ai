@@ -1,0 +1,38 @@
+[
+ {
+  "model": "hf-lightgbm",
+  "session": "BTC-USD 2025-01-01",
+  "decisions": 17261,
+  "max_relative_error": 8.645865940688195e-06,
+  "predictions": 17267,
+  "events": 43105016,
+  "seconds": 39.537
+ },
+ {
+  "model": "hf-transformer-s1",
+  "session": "BTC-USD 2025-01-01",
+  "decisions": 17261,
+  "max_relative_error": 4.996713308320662e-09,
+  "predictions": 17267,
+  "events": 43105016,
+  "seconds": 93.09
+ },
+ {
+  "model": "hf-lstm-s1",
+  "session": "BTC-USD 2025-01-01",
+  "decisions": 17261,
+  "max_relative_error": 4.966748086693286e-09,
+  "predictions": 17267,
+  "events": 43105016,
+  "seconds": 28.339
+ },
+ {
+  "model": "hf-tcn-s0",
+  "session": "BTC-USD 2025-01-01",
+  "decisions": 17261,
+  "max_relative_error": 4.979964182983483e-09,
+  "predictions": 17267,
+  "events": 43105016,
+  "seconds": 59.89
+ }
+]

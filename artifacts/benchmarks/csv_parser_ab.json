@@ -1,0 +1,33 @@
+{
+ "input": "BTC-USD 2024-01-01, 35.2M events, gzip",
+ "reps_each": 5,
+ "order": "interleaved, idle machine, AC power",
+ "feature_hash_all_runs": "9748447abef0b4ef",
+ "median_s": {
+  "serial_old": 5.94,
+  "serial_new": 5.91,
+  "threaded_old": 4.78,
+  "threaded_new": 4.75
+ },
+ "range_s": {
+  "serial_old": [
+   5.9146,
+   5.9647
+  ],
+  "serial_new": [
+   5.879,
+   5.9892
+  ],
+  "threaded_old": [
+   4.7706,
+   4.7831
+  ],
+  "threaded_new": [
+   4.7423,
+   4.7859
+  ]
+ },
+ "gzip_inflate_only_s": 1.58,
+ "gzip_mb": 402,
+ "plain_mb": 2685
+}

@@ -1,0 +1,112 @@
+{
+ "dataset": "hourly",
+ "frozen_at": "2026-12-24T14:55:41.973920+00:00",
+ "rule": "lowest native p50 among models within 1% of best validation pinball",
+ "deployed": "lightgbm",
+ "best_statistical": "ema",
+ "candidates": [
+  {
+   "name": "lightgbm",
+   "val_pinball": 4.580979324847487,
+   "size_bytes": 24253167,
+   "model": "hourly-lightgbm",
+   "threads": 1,
+   "iters": 2000,
+   "load_ms": 380.615,
+   "first_us": 1490.33,
+   "p50_us": 722.38,
+   "p95_us": 922.38,
+   "p99_us": 1019.75,
+   "batch": 256,
+   "batched_rows_per_s": 4166,
+   "peak_rss_mb": 444.1
+  },
+  {
+   "name": "lstm-s2",
+   "val_pinball": 5.377412518770903,
+   "size_bytes": 309905,
+   "model": "hourly-lstm-s2",
+   "threads": 1,
+   "iters": 2000,
+   "load_ms": 23.393,
+   "first_us": 307.75,
+   "p50_us": 127.42,
+   "p95_us": 130.58,
+   "p99_us": 136.25,
+   "batch": 256,
+   "batched_rows_per_s": 17488,
+   "peak_rss_mb": 61.8
+  },
+  {
+   "name": "tcn-s2",
+   "val_pinball": 5.146906914422269,
+   "size_bytes": 1052098,
+   "model": "hourly-tcn-s2",
+   "threads": 1,
+   "iters": 2000,
+   "load_ms": 25.742,
+   "first_us": 649.17,
+   "p50_us": 322.75,
+   "p95_us": 368.79,
+   "p99_us": 371.88,
+   "batch": 256,
+   "batched_rows_per_s": 3422,
+   "peak_rss_mb": 69.7
+  },
+  {
+   "name": "transformer-s1",
+   "val_pinball": 5.069077179837804,
+   "size_bytes": 2129719,
+   "model": "hourly-transformer-s1",
+   "threads": 1,
+   "iters": 2000,
+   "load_ms": 33.358,
+   "first_us": 1010.25,
+   "p50_us": 684.96,
+   "p95_us": 719.08,
+   "p99_us": 784.54,
+   "batch": 256,
+   "batched_rows_per_s": 1562,
+   "peak_rss_mb": 195.9
+  }
+ ],
+ "families": {
+  "lstm": [
+   "lstm-s2",
+   "lstm-s0",
+   "lstm-s1"
+  ],
+  "tcn": [
+   "tcn-s2",
+   "tcn-s1",
+   "tcn-s0"
+  ],
+  "transformer": [
+   "transformer-s1",
+   "transformer-s0",
+   "transformer-s2"
+  ]
+ },
+ "val": {
+  "rolling_mean": 4.781013064763125,
+  "lstm-s2": 5.377412518770903,
+  "persistence": 11.971506950794899,
+  "tcn-s2": 5.146906914422269,
+  "seasonal_median": 8.360014296072253,
+  "transformer-s1": 5.069077179837804,
+  "ridge": 4.73338376384604,
+  "transformer-s0": 5.169648772345195,
+  "rolling_median": 4.876424742275266,
+  "har": 5.2071952783018185,
+  "ema": 4.582624054790116,
+  "transformer-s2": 5.106063669280871,
+  "lstm-s0": 5.479942047157223,
+  "tcn-s1": 5.239014299483279,
+  "lightgbm": 4.580979324847487,
+  "tcn-s0": 5.209772658975733,
+  "lstm-s1": 5.461497332525219
+ },
+ "post_hoc": [
+  "decayed_mean"
+ ]
+}

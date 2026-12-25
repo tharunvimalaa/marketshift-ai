@@ -1,0 +1,17 @@
+{
+ "live": {},
+ "default": "the study's deployed model (selection_hf.json) for every asset",
+ "candidates": [
+  {
+   "assets": [
+    "BTC-USD",
+    "ETH-USD"
+   ],
+   "dataset": "lobstream",
+   "name": "lstm-dense-s1",
+   "status": "experimental: off by default, can be switched on in Live mode",
+   "why_not_served": "In two recordings of the app's own feed on 24 December 2026 it marked 78% of BTC and 15% of ETH forecasts as unreliable, and was not shown to be better there than the standard model.",
+   "training_data_license": "CC BY-NC-SA 4.0 (Crypto LOB Stream): non-commercial use only"
+  }
+ ]
+}
