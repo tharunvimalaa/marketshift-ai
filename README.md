@@ -1,5 +1,7 @@
 # MarketShift AI
 
+MarketShift was developed locally, starting in November 2026, and published to GitHub in December 2026. Git wasn't used during development, so the commit history begins at publication and doesn't reflect the original timeline.
+
 Forecasts how much it will cost to cross a limit order book shortly from now, with calibrated uncertainty.
 
 A C++20 engine rebuilds order books from exchange updates, computes features and labels, runs the exported model and simulates
