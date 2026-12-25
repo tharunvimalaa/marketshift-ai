@@ -68,6 +68,21 @@ scripts/run_hf_study.sh     # freezes model selection, then scores test data onc
 scripts/run_ablations.sh && make pretrain benchmark report
 ```
 
+### Using your own Tardis key
+
+You do not need a key to run the app, the demo or Live mode, or to download Tardis's free samples (the first day of each month). A key is only for other days, and your plan must cover them.
+
+1. Copy the example file: `cp .env.example .env`
+2. In `.env`, remove the `#` in front of `TARDIS_API_KEY=` and put your key after the `=`.
+3. See what would be downloaded, then remove `--dry-run` to download it:
+
+```bash
+MARKETSHIFT_TARDIS_COINBASE_PERMISSION=yes .venv/bin/python scripts/download_data.py --profile nov2026 --which tardis --dry-run
+```
+
+This example is ten days of BTC, ETH and SOL, about 9 GB. Add `--day 2026-11-01` to get a single day. Setting the first variable to `yes` confirms that you have read Tardis's terms and may use the data this way.
+The key is sent to Tardis only and is never logged. Git ignores `.env`; do not commit it or paste your key into an issue.
+
 ## How it fits together
 
 ```
