@@ -1,8 +1,11 @@
 #pragma once
 // Native ONNX Runtime inference. Feature normalisation lives inside the exported graph, so the engine feeds
 // raw feature-engine output and refuses models whose recorded schema does not match.
+#include <cstddef>
+#include <cstdint>
 #include <memory>
 #include <span>
+#include <stdexcept>
 #include <string>
 #include <vector>
 

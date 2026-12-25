@@ -2,6 +2,7 @@
 
 #include <cmath>
 #include <map>
+#include <stdexcept>
 
 #include "helpers.hpp"
 #include "marketshift/execution_engine.hpp"

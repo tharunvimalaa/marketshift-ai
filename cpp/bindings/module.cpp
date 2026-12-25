@@ -1,6 +1,9 @@
 // Batch-level Python bindings. Results are moved into NumPy arrays that own the C++ buffer (no copy), and the
 // GIL is released while native code runs.
 #include <pybind11/numpy.h>
+
+#include <stdexcept>
+#include <utility>
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
 

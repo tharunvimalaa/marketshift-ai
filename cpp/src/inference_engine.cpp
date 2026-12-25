@@ -3,6 +3,8 @@
 #include <onnxruntime_cxx_api.h>
 
 #include <array>
+#include <cstddef>
+#include <cstdint>
 #include <sstream>
 #include <stdexcept>
 

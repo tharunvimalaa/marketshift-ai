@@ -2,7 +2,9 @@
 
 #include <atomic>
 #include <cmath>
+#include <cstring>
 #include <random>
+#include <stdexcept>
 #include <thread>
 
 #include "helpers.hpp"
